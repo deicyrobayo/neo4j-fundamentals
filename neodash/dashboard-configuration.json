@@ -1,0 +1,111 @@
+{
+  "title": "Fraud Detection Analysis",
+  "version": "2.4",
+  "settings": {
+    "pagenumber": 0,
+    "editable": true,
+    "fullscreenEnabled": false,
+    "parameters": {
+      "neodash_account_name": "Elena Navarro",
+      "neodash_account_name_display": "Elena Navarro"
+    },
+    "theme": "light"
+  },
+  "pages": [
+    {
+      "title": "Account Takeover",
+      "reports": [
+        {
+          "id": "508cfab5-95a0-4f78-b727-995843beef7c",
+          "title": "Map",
+          "query": "MATCH (a:Account{name: $neodash_account_name})-[:HAD_LOGIN]->(le:LoginEvent)-[:FROM_IP]->(ip:IP)\nRETURN ip",
+          "width": 18,
+          "height": 6,
+          "x": 6,
+          "y": 0,
+          "type": "map",
+          "selection": {
+            "IP": "(label)"
+          },
+          "settings": {},
+          "schema": [
+            [
+              "IP",
+              "country",
+              "city",
+              "ip_id",
+              "location",
+              "ip_address"
+            ]
+          ]
+        },
+        {
+          "id": "89de24bc-9e68-481e-9467-b8241b00f1c0",
+          "title": "Event Flow",
+          "query": "MATCH (a:Account {name: $neodash_account_name})-[:HAD_LOGIN]->(le:LoginEvent)\nMATCH (le)-[:FROM_DEVICE]->(dev:Device)\nMATCH (le)-[:FROM_IP]->(ip:IP)\nRETURN a.name        AS account,\n       le.timestamp  AS timestamp,\n       le.event_type AS event,\n       dev.type      AS device,\n       ip.ip_address AS ip,\n       ip.city       AS city,\n       ip.country    AS country\nORDER BY le.timestamp DESC;",
+          "width": 24,
+          "height": 5,
+          "x": 0,
+          "y": 6,
+          "type": "table",
+          "selection": {},
+          "settings": {}
+        },
+        {
+          "id": "ecd1ca0f-7e9c-42a0-8232-d1f223d492da",
+          "title": "Transactions",
+          "query": "MATCH path = (a:Account)<-[:FROM]-(:Transaction)-[:TO]->(b:Account)\nWHERE a.name = $neodash_account_name\nRETURN path\n\n\n",
+          "width": 6,
+          "height": 4,
+          "x": 0,
+          "y": 2,
+          "type": "graph",
+          "selection": {
+            "Account": "name",
+            "Transaction": "(label)"
+          },
+          "settings": {},
+          "schema": [
+            [
+              "Account",
+              "a_id",
+              "name",
+              "email"
+            ],
+            [
+              "Transaction",
+              "date",
+              "amount",
+              "tx_id"
+            ]
+          ]
+        },
+        {
+          "id": "1d305315-53e5-4fe1-90e4-b34914855065",
+          "title": "Account",
+          "query": "MATCH (n:`Account`) \nWHERE toLower(toString(n.`name`)) CONTAINS toLower($input) \nRETURN DISTINCT n.`name` as value,  n.`name` as display ORDER BY size(toString(value)) ASC LIMIT 5",
+          "width": 6,
+          "height": 2,
+          "x": 0,
+          "y": 0,
+          "type": "select",
+          "selection": {},
+          "settings": {
+            "type": "Node Property",
+            "entityType": "Account",
+            "propertyType": "name",
+            "propertyTypeDisplay": "name",
+            "parameterName": "neodash_account_name"
+          },
+          "schema": []
+        }
+      ]
+    }
+  ],
+  "parameters": {},
+  "extensions": {
+    "active": true,
+    "activeReducers": []
+  },
+  "uuid": "0b930ce0-bd12-4748-9cdf-369e410f68f0"
+}

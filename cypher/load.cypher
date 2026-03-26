@@ -18,7 +18,7 @@
 
 // ── Constraints ─────────────────────────────────────────────────
 CREATE CONSTRAINT IF NOT EXISTS FOR (n:Account)     REQUIRE n.a_id       IS UNIQUE;
-CREATE CONSTRAINT IF NOT EXISTS FOR (n:Transaction) REQUIRE n.tx_id      IS UNIQUE;
+// CREATE CONSTRAINT IF NOT EXISTS FOR (n:Transaction) REQUIRE n.tx_id      IS UNIQUE;
 CREATE CONSTRAINT IF NOT EXISTS FOR (n:Phone)       REQUIRE n.phone_id   IS UNIQUE;
 CREATE CONSTRAINT IF NOT EXISTS FOR (n:Address)     REQUIRE n.addr_id    IS UNIQUE;
 CREATE CONSTRAINT IF NOT EXISTS FOR (n:Device)      REQUIRE n.device_id  IS UNIQUE;
