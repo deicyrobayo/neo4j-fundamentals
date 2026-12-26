@@ -3,7 +3,7 @@
 // ================================================================
 
 // :param file_path_root => 'file:///fraud-se-demo-data/';
-:param file_path_root => 'https://raw.githubusercontent.com/earacil/neo4j-fundamentals/main/data/';
+:param file_path_root => 'https://raw.githubusercontent.com/deicyrobayo/neo4j-fundamentals/main/data/';
 :param file_0 => 'accounts.csv';
 :param file_1 => 'transactions.csv';
 :param file_2 => 'phones.csv';
